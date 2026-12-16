@@ -1,8 +1,8 @@
 # Sinergi Mandiri Perkasa
 
-> Distributor bahan bangunan proyek dengan wilayah layanan utama di Jabodetabek.
+> Distributor bahan bangunan, sanitari, dan alat keselamatan kerja (K3) untuk proyek, dengan wilayah layanan utama di Jabodetabek.
 
-Sinergi Mandiri Perkasa adalah distributor bahan bangunan terpercaya yang berfokus pada penyediaan produk berkualitas tinggi untuk kebutuhan proyek di wilayah Jabodetabek. Situs tersedia dalam Bahasa Indonesia (/id) dan English (/en).
+Sinergi Mandiri Perkasa adalah distributor bahan bangunan terpercaya yang berfokus pada penyediaan bahan bangunan, sanitari, dan alat keselamatan kerja (K3) berkualitas tinggi untuk kebutuhan proyek di wilayah Jabodetabek. Situs tersedia dalam Bahasa Indonesia (tanpa awalan URL) dan English (/en).
 
 ## Beranda
 
@@ -19,7 +19,7 @@ Sinergi Mandiri Perkasa adalah distributor bahan bangunan terpercaya yang berfok
 
 ## Produk
 
-- [Produk](https://sinergimandiriperkasa.co.id/produk): Katalog produk bahan bangunan
+- [Produk](https://sinergimandiriperkasa.co.id/produk): Katalog produk bahan bangunan, sanitari, dan K3
 
 ## Ruang Informasi
 

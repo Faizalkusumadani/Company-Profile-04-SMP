@@ -19,7 +19,7 @@ const siteConfig = {
   name: "Sinergi Mandiri Perkasa",
   shortName: "Sinergi Mandiri Perkasa",
   description:
-    "Sinergi Mandiri Perkasa hadir sebagai distributor bahan bangunan terpercaya yang berfokus pada penyediaan produk-produk berkualitas tinggi untuk kebutuhan proyek di wilayah Jabodetabek",
+    "Sinergi Mandiri Perkasa adalah distributor resmi dan supplier bahan bangunan, sanitari, dan alat keselamatan kerja untuk kebutuhan proyek di wilayah Jabodetabek",
   ogImage: "/logo/og-image.png",
   themeColor: "#ffffff",
 } as const;
@@ -60,6 +60,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Distributor 2 divisi",
       "Trading & Distribution",
       "Distributor Semen",
+      "Distributor bahan bangunan & supplier",
     ],
 
     authors: [{ name: siteConfig.name, url: siteConfig.url }],

@@ -218,7 +218,7 @@ export default function Home() {
           height={700}
           quality={70}
           sizes="(max-width: 600px) 480px, (max-width: 1024px) 800px, 1280px"
-          alt="Gedung IMS"
+          alt=""
           className="absolute inset-0 -z-20 w-full h-full object-cover"
           loading="eager"
         />
@@ -339,7 +339,7 @@ export default function Home() {
                   quality={70}
                   sizes="(max-width: 1024px) 70vw, 31vw"
                   className="w-full h-full z-10 object-contain mask-[linear-gradient(to_bottom,black_70%,transparent_100%)]"
-                  alt="Produk PT Mega Adhitama Sejati"
+                  alt="Produk bahan bangunan Sinergi Mandiri Perkasa"
                 />
               </div>
             </m.div>

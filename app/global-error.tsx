@@ -69,7 +69,7 @@ export default function GlobalError({
               {t.retry}
             </button>
             <a
-              href={`/${locale}`}
+              href={locale === "en" ? "/en" : "/"}
               className="rounded-full bg-smp-blue px-7 py-3 font-semibold text-white transition-colors hover:bg-foreground"
             >
               {t.home}

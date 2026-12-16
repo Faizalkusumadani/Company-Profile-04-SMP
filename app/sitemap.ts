@@ -1,7 +1,7 @@
 // app/sitemap.ts
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { SITE_URL, absoluteUrl } from "@/lib/seo";
+import { SITE_URL, absoluteUrl, localePath } from "@/lib/seo";
 import { newsData } from "@/data/data-berita";
 import { activitiesData } from "@/data/data-kegiatan";
 import produkDetailList from "@/data/data-produk"; 
@@ -71,7 +71,7 @@ function buildDynamicUrls(
       const path = `${basePath}/${item.slug}`;
 
       return {
-        url: `${baseUrl}/${locale}${path}`,
+        url: `${baseUrl}${localePath(locale, path)}`,
         lastModified: new Date(item.updatedAt),
         changeFrequency: "monthly" as const,
         priority: locale === routing.defaultLocale ? 0.5 : 0.4,
@@ -79,9 +79,12 @@ function buildDynamicUrls(
         alternates: {
           languages: {
             ...Object.fromEntries(
-              routing.locales.map((l) => [l, `${baseUrl}/${l}${path}`]),
+              routing.locales.map((l) => [
+                l,
+                `${baseUrl}${localePath(l, path)}`,
+              ]),
             ),
-            "x-default": `${baseUrl}/${routing.defaultLocale}${path}`,
+            "x-default": `${baseUrl}${localePath(routing.defaultLocale, path)}`,
           },
         },
       };
@@ -92,7 +95,7 @@ function buildDynamicUrls(
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticUrls: MetadataRoute.Sitemap = routing.locales.flatMap((locale) =>
     routes.map((route) => ({
-      url: `${baseUrl}/${locale}${route.path}`,
+      url: `${baseUrl}${localePath(locale, route.path)}`,
       lastModified: SITE_LAST_UPDATED,
       changeFrequency: route.changeFrequency,
       priority:
@@ -102,9 +105,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: {
         languages: {
           ...Object.fromEntries(
-            routing.locales.map((l) => [l, `${baseUrl}/${l}${route.path}`]),
+            routing.locales.map((l) => [
+              l,
+              `${baseUrl}${localePath(l, route.path)}`,
+            ]),
           ),
-          "x-default": `${baseUrl}/${routing.defaultLocale}${route.path}`,
+          "x-default": `${baseUrl}${localePath(routing.defaultLocale, route.path)}`,
         },
       },
     })),

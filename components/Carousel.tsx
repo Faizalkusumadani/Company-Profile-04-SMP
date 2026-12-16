@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import {
   AnimatePresence,
   motion,
@@ -38,6 +38,8 @@ export default function Carousel() {
   const t = useTranslations("Carousel");
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  // Banner lain baru diunduh setelah banner pertama (LCP) selesai dimuat
+  const [firstLoaded, setFirstLoaded] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -110,6 +112,11 @@ export default function Carousel() {
       <div className="absolute inset-0">
         {slides.map((s, i) => {
           const isActive = i === current;
+          const isNeighbor =
+            i === (current + 1) % slides.length ||
+            i === (current - 1 + slides.length) % slides.length;
+          const shouldLoad =
+            i === 0 || isActive || (firstLoaded && isNeighbor);
           return (
             <motion.div
               key={s.id}
@@ -125,16 +132,19 @@ export default function Carousel() {
               }}
               style={{ zIndex: isActive ? 1 : 0, pointerEvents: "none" }}
             >
-              <Image
-                src={s.image}
-                alt=""
-                fill
-                priority={i === 0}
-                fetchPriority={i === 0 ? "high" : "auto"}
-                loading={i === 0 ? undefined : "eager"}
-                className="object-cover"
-                sizes="100vw"
-              />
+              {shouldLoad && (
+                <Image
+                  src={s.image}
+                  alt=""
+                  fill
+                  loading="eager"
+                  fetchPriority={i === 0 ? "high" : "low"}
+                  onLoad={i === 0 ? () => setFirstLoaded(true) : undefined}
+                  className="object-cover"
+                  sizes="100vw"
+                  quality={65}
+                />
+              )}
               {/* Gradasi terarah: gelap di kiri-bawah, transparan di kanan-atas */}
               <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/70 to-smp-orange/30" />
             </motion.div>

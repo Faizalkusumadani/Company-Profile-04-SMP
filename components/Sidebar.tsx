@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { IoCalendarOutline } from "react-icons/io5";
 import { generateHref as generateActivityHref } from "@/data/data-kegiatan";
@@ -67,7 +67,7 @@ export default async function InfoSidebar({
             // punya slug duplikat antar section (lihat catatan di masing-masing file data).
             <li key={`${item.slug}-${i}`}>
               <Link
-                href={`/${locale}${item.href}`}
+                href={item.href}
                 className="group flex gap-3 rounded-lg p-2 transition-colors hover:bg-neutral-50"
               >
                 <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-md bg-neutral-100">

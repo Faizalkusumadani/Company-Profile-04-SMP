@@ -3,7 +3,7 @@ import { Poppins } from "next/font/google";
 import { routing, type Locale } from "@/i18n/routing";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, localePath } from "@/lib/seo";
 import "../globals.css";
 
 const poppins = Poppins({
@@ -95,7 +95,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       locale: locale === "id" ? "id_ID" : "en_US",
       alternateLocale: locale === "id" ? ["en_US"] : ["id_ID"],
-      url: `${siteConfig.url}/${locale}`,
+      url: `${siteConfig.url}${localePath(locale)}`,
       siteName: siteConfig.name,
       title: t("title"),
       description: t("description"),
@@ -118,12 +118,12 @@ export async function generateMetadata(): Promise<Metadata> {
     },
 
     alternates: {
-      canonical: `${siteConfig.url}/${locale}`,
+      canonical: `${siteConfig.url}${localePath(locale)}`,
       languages: {
-        "id-ID": `${siteConfig.url}/id`,
+        "id-ID": `${siteConfig.url}${localePath("id")}`,
         "en-US": `${siteConfig.url}/en`,
         // fallback untuk locale yang tidak match id/en
-        "x-default": `${siteConfig.url}/id`,
+        "x-default": `${siteConfig.url}${localePath("id")}`,
       },
     },
 

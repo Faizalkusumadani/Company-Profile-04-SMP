@@ -20,6 +20,11 @@ export function absoluteUrl(path = ""): string {
   return `${SITE_URL}${encodeURI(path)}`;
 }
 
+/** Path publik per locale: bahasa default tanpa prefix (localePrefix "as-needed"). */
+export function localePath(locale: string, path = ""): string {
+  return locale === routing.defaultLocale ? path : `/${locale}${path}`;
+}
+
 type PageMetadataInput = {
   locale: string;
   /** Path tanpa locale, contoh: "" (beranda) atau "/tentang-kami/visi-misi" */
@@ -41,7 +46,7 @@ export function buildPageMetadata({
   type = "website",
   noIndex = false,
 }: PageMetadataInput): Metadata {
-  const url = absoluteUrl(`/${locale}${path}`);
+  const url = absoluteUrl(localePath(locale, path));
   const ogImage = absoluteUrl(image);
   const socialTitle = `${SITE_NAME} | ${title}`;
 
@@ -54,10 +59,10 @@ export function buildPageMetadata({
         ...Object.fromEntries(
           routing.locales.map((l) => [
             HREFLANG[l] ?? l,
-            absoluteUrl(`/${l}${path}`),
+            absoluteUrl(localePath(l, path)),
           ]),
         ),
-        "x-default": absoluteUrl(`/${routing.defaultLocale}${path}`),
+        "x-default": absoluteUrl(localePath(routing.defaultLocale, path)),
       },
     },
     openGraph: {

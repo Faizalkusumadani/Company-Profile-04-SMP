@@ -87,7 +87,6 @@ export default function PageLoader() {
             height={80}
             style={{ objectFit: "contain" }}
             loading="eager"
-            fetchPriority="high"
           />
           <span
             style={{

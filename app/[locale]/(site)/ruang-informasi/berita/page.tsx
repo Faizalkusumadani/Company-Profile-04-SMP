@@ -61,7 +61,7 @@ export default async function BeritaPage() {
                 {newNews.map((news, i) => (
                   <li key={`${news.slug}-${i}`}>
                     <Link
-                      href={`/${news.href}`}
+                      href={news.href}
                       className="group flex gap-3 rounded-lg p-2 transition-colors hover:bg-neutral-50"
                     >
                       <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-md bg-neutral-100">

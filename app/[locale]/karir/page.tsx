@@ -1,35 +1,22 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { getLocale, getTranslations } from "next-intl/server";
 import { IoArrowForwardOutline } from "react-icons/io5";
 import Breadcrumbs from "@/components/Breadcrumb";
 import { Link } from "@/i18n/navigation";
 
-const SITE_URL = "https://sinergimandiriperkasa.co.id";
 const CAREER_PORTAL_URL = "https://www.reddmasgroup.com/id/karir";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  const path = locale === "en" ? "career" : "karir";
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/karir",
     title: "Karir Perusahaan",
     description:
       "Informasi lowongan kerja dan proses rekrutmen di Sinergi Mandiri Perkasa.",
-    openGraph: {
-      title: "Sinergi Mandiri Perkasa | Karir Perusahaan",
-      description:
-        "Informasi lowongan kerja dan proses rekrutmen di Sinergi Mandiri Perkasa.",
-      url: `${SITE_URL}/${locale}/${path}`,
-      type: "website",
-    },
-    alternates: {
-      canonical: `${SITE_URL}/${locale}/${path}`,
-      languages: {
-        "id-ID": `${SITE_URL}/id/karir`,
-        "en-US": `${SITE_URL}/en/career`,
-      },
-    },
-  };
+  });
 }
 
 export default async function KarirPage() {
@@ -57,9 +44,9 @@ export default async function KarirPage() {
               <p className="text-sm font-medium uppercase tracking-widest text-smp-orange">
                 {t("karir.tag")}
               </p>
-              <h1 className="mt-4 text-3xl md:text-5xl font-semibold text-foreground tracking-tight">
+              <h2 className="mt-4 text-3xl md:text-5xl font-semibold text-foreground tracking-tight">
                 {t("karir.header")}
-              </h1>
+              </h2>
               <p className="mt-5 text-smp-muted leading-relaxed max-w-lg">
                 {t("karir.desc")}
               </p>

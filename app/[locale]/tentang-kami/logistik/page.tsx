@@ -1,42 +1,20 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumb";
 import Image from "next/image";
 import { getTranslations, getLocale } from "next-intl/server";
 
-const siteUrl = "https://sinergimandiriperkasa.co.id/";
-
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/tentang-kami/logistik",
     title: "Logistik & Fasilitas Distribusi",
     description:
-      "Sinergi Mandiri Perkasa didukung sistem logistik terintegrasi, gudang modern, dan armada distribusi profesional untuk memastikan pengiriman produk yang cepat, aman, dan tepat waktu ke seluruh Indonesia.",
-
-    openGraph: {
-      title: "Sinergi Mandiri Perkasa | Logistik & Fasilitas Distribusi",
-      description:
-        "Fasilitas distribusi modern, gudang terintegrasi, dan armada pengiriman profesional yang mendukung pelayanan terbaik kepada seluruh pelanggan.",
-
-      url: `${siteUrl}/${locale}/logistik-perusahaan`,
-      type: "website",
-    },
-
-    twitter: {
-      card: "summary_large_image",
-      title: "Sinergi Mandiri Perkasa | Logistik & Fasilitas Distribusi",
-      description:
-        "Sistem logistik modern dan fasilitas distribusi profesional untuk mendukung pengiriman yang cepat dan tepat waktu.",
-    },
-
-    alternates: {
-      canonical: `${siteUrl}/${locale}/logistik-perusahaan`,
-      languages: {
-        "id-ID": `${siteUrl}/id/logistik-perusahaan`,
-        "en-US": `${siteUrl}/en/logistics-company`,
-      },
-    },
-  };
+      "Sinergi Mandiri Perkasa didukung sistem logistik terintegrasi, gudang modern, dan armada distribusi profesional untuk memastikan pengiriman produk yang cepat, aman, dan tepat waktu.",
+    image: "/images/gudang/image-01.png",
+  });
 }
 
 const galleryData = [

@@ -1,32 +1,22 @@
 import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumb";
 import ManagementModal from "@/components/Modal";
 import { getTranslations, getLocale } from "next-intl/server";
 import { modalData } from "@/data/data-BOD";
 
-const siteUrl = "https://sinergimandiriperkasa.co.id/";
-
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/tentang-kami/manajemen",
     title: "Manajemen Perusahaan",
-    description: "Informasi seputar manajemen & BOD Sinergi Mandiri Perkasa ",
-    openGraph: {
-      title: " Sinergi Mandiri Perkasa | Manajemen Perusahaan",
-      description: "Informasi seputar manajemen & BOD Sinergi Mandiri Perkasa ",
-      url: `${siteUrl}/${locale}/Manajemen Perusahaan`,
-    },
-    alternates: {
-      canonical: `${siteUrl}/${locale}/Manajemen Perusahaan`,
-      languages: {
-        "id-ID": `${siteUrl}/id/Manajemen Perusahaan`,
-        "en-US": `${siteUrl}/en/Management Company`,
-      },
-    },
-  };
+    description:
+      "Informasi seputar manajemen dan jajaran direksi (BOD) Sinergi Mandiri Perkasa.",
+  });
 }
 
 export default async function ManajemenPage() {

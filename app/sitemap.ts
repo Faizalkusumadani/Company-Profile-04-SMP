@@ -1,11 +1,12 @@
 // app/sitemap.ts
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
+import { SITE_URL, absoluteUrl } from "@/lib/seo";
 import { newsData } from "@/data/data-berita";
 import { activitiesData } from "@/data/data-kegiatan";
 import produkDetailList from "@/data/data-produk"; 
 
-const baseUrl = "https://sinergimandiriperkasa.co.id"; 
+const baseUrl = SITE_URL; 
 const SITE_LAST_UPDATED = new Date("2026-08-01");
 
 const routes: {
@@ -49,6 +50,7 @@ const routes: {
   },
   { path: "/karir", priority: 0.7, changeFrequency: "weekly" },
   { path: "/kontak", priority: 0.5, changeFrequency: "yearly" },
+  { path: "/kebijakan", priority: 0.3, changeFrequency: "yearly" },
 ];
 
 type DynamicItem = {
@@ -73,7 +75,7 @@ function buildDynamicUrls(
         lastModified: new Date(item.updatedAt),
         changeFrequency: "monthly" as const,
         priority: locale === routing.defaultLocale ? 0.5 : 0.4,
-        images: galleryImages.map((img) => `${baseUrl}${img}`),
+        images: galleryImages.map((img) => absoluteUrl(img)),
         alternates: {
           languages: {
             ...Object.fromEntries(

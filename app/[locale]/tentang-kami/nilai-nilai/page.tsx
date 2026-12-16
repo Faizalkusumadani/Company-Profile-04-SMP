@@ -1,33 +1,21 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumb";
 import { getTranslations, getLocale, getMessages } from "next-intl/server";
 import { coreValuesData } from "@/data/corevalues";
 import CoreValuesList from "@/components/Corelist";
 
-const siteUrl = "https://sinergimandiriperkasa.co.id/";
-
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/tentang-kami/nilai-nilai",
     title: "Nilai-Nilai Perusahaan",
     description:
-      "Nilai-nilai utama yang kami junjung tinggi sebagai fondasi utama dalam bekerja.",
-    openGraph: {
-      title: " Sinergi Mandiri Perkasa | nilai-nilai Perusahaan",
-      description:
-        "Nilai-nilai utama yang kami junjung tinggi sebagai fondasi utama dalam bekerja.",
-      url: `${siteUrl}/${locale}/nilai-nilai Perusahaan`,
-    },
-    alternates: {
-      canonical: `${siteUrl}/${locale}/nilai-nilai Perusahaan`,
-      languages: {
-        "id-ID": `${siteUrl}/id/nilai-nilai Perusahaan`,
-        "en-US": `${siteUrl}/en/nilai-nilai Perusahaan`,
-      },
-    },
-  };
+      "Nilai-nilai utama yang kami junjung tinggi sebagai fondasi dalam bekerja.",
+  });
 }
 
 interface CoreValueText {

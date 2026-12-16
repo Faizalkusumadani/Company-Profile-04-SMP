@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import {
@@ -11,10 +12,6 @@ import {
 import Sidebar from "@/components/Sidebar";
 import Gallery from "@/components/Slides-Gallery";
 import Breadcrumbs from "@/components/Breadcrumb";
-
-// Ganti sesuai preferensi: hardcode langsung, bukan lewat env var.
-const siteUrl = "https://sinergimandiriperkasa.co.id";
-const siteName = "PT. Sinergi Mandiri Perkasa";
 
 type Params = { locale: string; slug: string };
 type Props = { params: Promise<Params> };
@@ -29,37 +26,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!news) return {};
 
   const t = await getTranslations({ locale, namespace: "Roominformation" });
-  const title = t(`${news.contentKey}_title`);
-  const description = t(`${news.contentKey}_description`);
-  const url = `${siteUrl}/${locale}${generateHref(news.slug)}`;
-  const ogImage = `${siteUrl}${news.image}`;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: {
-        id: `${siteUrl}/id${generateHref(news.slug)}`,
-        en: `${siteUrl}/en${generateHref(news.slug)}`,
-      },
-    },
-    openGraph: {
-      title: `${siteName} | ${title}`,
-      description,
-      url,
-      siteName,
-      type: "article",
-      locale: locale === "id" ? "id_ID" : "en_US",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${siteName} | ${title}`,
-      description,
-      images: [ogImage],
-    },
-  };
+  return buildPageMetadata({
+    locale,
+    path: generateHref(news.slug),
+    title: t(`${news.contentKey}_title`),
+    description: t(`${news.contentKey}_description`),
+    image: news.image,
+    type: "article",
+  });
 }
 
 export default async function BeritaDetailPage({ params }: Props) {

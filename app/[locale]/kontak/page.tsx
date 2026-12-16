@@ -1,11 +1,10 @@
 import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumb";
 import Form from "@/components/Form";
 import { getTranslations, getLocale } from "next-intl/server";
-
-// 1. Import icon dari io5
 import {
   IoArrowForwardOutline,
   IoLocationOutline,
@@ -14,27 +13,16 @@ import {
   IoDownloadOutline,
 } from "react-icons/io5";
 
-const siteUrl = "https://sinergimandiriperkasa.co.id/";
-
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/kontak",
     title: "Kontak Perusahaan",
-    description: "Hubungi kami , Kami siap melayani kebutuhan proyek anda",
-    openGraph: {
-      title: "Sinergi Mandiri Perkasa | Kontak Perusahaan",
-      description: "Hubungi kami , Kami siap melayani kebutuhan proyek anda",
-      url: `${siteUrl}/${locale}/Kontak Perusahaan`,
-    },
-    alternates: {
-      canonical: `${siteUrl}/${locale}/Kontak Perusahaan`,
-      languages: {
-        "id-ID": `${siteUrl}/id/Kontak Perusahaan`,
-        "en-US": `${siteUrl}/en/contact Company`,
-      },
-    },
-  };
+    description:
+      "Hubungi Sinergi Mandiri Perkasa, kami siap melayani kebutuhan proyek Anda.",
+  });
 }
 
 // Contoh Mapping Icon (Sesuaikan dengan data locations Anda)

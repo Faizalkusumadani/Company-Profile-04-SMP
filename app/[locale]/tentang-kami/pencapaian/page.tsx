@@ -1,33 +1,22 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumb";
 import PencapaianRegistry from "@/components/Card-pencapaian";
 import { pencapaianData } from "@/data/data-sertifikat";
 import { getTranslations, getLocale } from "next-intl/server";
 
-const siteUrl = "https://sinergimandiriperkasa.co.id/";
-
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/tentang-kami/pencapaian",
     title: "Pencapaian Perusahaan",
     description:
-      "Pencapaian atas Komitmen Perusaahaan Sinergi Mandiri Perkasa yang di raih",
-    openGraph: {
-      title: " Sinergi Mandiri Perkasa | Pencapaian Perusahaan",
-      description:
-        "Pencapaian atas Komitmen Perusaahaan Sinergi Mandiri Perkasa yang di raih",
-      url: `${siteUrl}/${locale}/pencapaian Perusahaan`,
-    },
-    alternates: {
-      canonical: `${siteUrl}/${locale}/pencapaian Perusahaan`,
-      languages: {
-        "id-ID": `${siteUrl}/id/pencapaian Perusahaan`,
-        "en-US": `${siteUrl}/en/achievement Perusahaan`,
-      },
-    },
-  };
+      "Sertifikasi dan penghargaan yang diraih Sinergi Mandiri Perkasa atas komitmen terhadap kualitas dan layanan.",
+    image: "/images/piagam/image-utama.png",
+  });
 }
 
 export default async function PencapaianPage() {

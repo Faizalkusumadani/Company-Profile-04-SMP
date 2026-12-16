@@ -1,29 +1,19 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumb";
 import { getTranslations, getLocale } from "next-intl/server";
 import { visiMisiData } from "@/data/data-visimisi";
 
-const siteUrl = "https://sinergimandiriperkasa.co.id/";
-
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/tentang-kami/visi-misi",
     title: "Visi & Misi Perusahaan",
-    description: "Visi & Misi Sinergi Mandiri Perkasa sebagai fondasi utama",
-    openGraph: {
-      title: "Sinergi Mandiri Perkasa | Visi & Misi Perusahaan",
-      description: "Visi & Misi Sinergi Mandiri Perkasa sebagai fondasi utama",
-      url: `${siteUrl}/${locale}/visi-misi Perusahaan`,
-    },
-    alternates: {
-      canonical: `${siteUrl}/${locale}/visi-misi Perusahaan`,
-      languages: {
-        "id-ID": `${siteUrl}/id/visi-misi Perusahaan`,
-        "en-US": `${siteUrl}/en/visi-misi Perusahaan`,
-      },
-    },
-  };
+    description:
+      "Visi dan misi Sinergi Mandiri Perkasa sebagai fondasi utama dalam melayani kebutuhan proyek Anda.",
+  });
 }
 
 interface MisiPoint {

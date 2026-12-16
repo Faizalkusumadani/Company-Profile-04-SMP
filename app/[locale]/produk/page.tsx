@@ -1,30 +1,19 @@
 import { getTranslations, getLocale } from "next-intl/server";
 import PageBreadcrumb from "@/components/Breadcrumb";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import ProductCatalog from "@/components/Menutabs";
-
-const siteUrl = "https://build.sinergimandiriperkasa.co.id/";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  return {
+
+  return buildPageMetadata({
+    locale,
+    path: "/produk",
     title: "Produk Perusahaan",
     description:
-      "Temukan pasokan bahan bangunan berkualitas unggulan dari PT Sinergi Mandiri Perkasa untuk kebutuhan proyek dan distribusi Anda",
-    openGraph: {
-      title: "Sinergi Mandiri Perkasa | Produk Perusahaan",
-      description:
-        "Temukan pasokan bahan bangunan berkualitas unggulan dari PT Sinergi Mandiri Perkasa untuk kebutuhan proyek dan distribusi Anda",
-      url: `${siteUrl}/${locale}/tentang-kami/produk-perusahaan`,
-    },
-    alternates: {
-      canonical: `${siteUrl}/${locale}/tentang-kami/produk-perusahaan`,
-      languages: {
-        "id-ID": `${siteUrl}/id/tentang-kami/produk-perusahaan`,
-        "en-US": `${siteUrl}/en/tentang-kami/produk-perusahaan`,
-      },
-    },
-  };
+      "Temukan pasokan bahan bangunan berkualitas unggulan dari PT Sinergi Mandiri Perkasa untuk kebutuhan proyek dan distribusi Anda.",
+  });
 }
 
 export default async function ProdukPage() {

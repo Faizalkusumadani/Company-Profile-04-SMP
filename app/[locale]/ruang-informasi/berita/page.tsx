@@ -2,50 +2,24 @@ import React from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumb";
 import { getTranslations, getLocale } from "next-intl/server";
 import Allnews, { newsData } from "@/data/data-berita";
 import Carousel from "@/components/Carousel-base";
 import { IoCalendarOutline } from "react-icons/io5";
 
-const siteUrl = "https://sinergimandiriperkasa.co.id";
-const siteName = "PT. Sinergi Mandiri Perkasa";
-const pagePath = "ruang-informasi/Berita";
-
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  const title = "Berita Perusahaan";
-  const description =
-    "Seputar informasi berita terkini di Sinergi mandiri perkasa";
-  const url = `${siteUrl}/${locale}/${pagePath}`;
-  const ogImage = `${siteUrl}${newsData[0]?.image ?? ""}`;
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: {
-        "id-ID": `${siteUrl}/id/${pagePath}`,
-        "en-US": `${siteUrl}/en/${pagePath}`,
-      },
-    },
-    openGraph: {
-      title: `${siteName} | ${title}`,
-      description,
-      url,
-      siteName,
-      type: "website",
-      locale: locale === "id" ? "id_ID" : "en_US",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${siteName} | ${title}`,
-      description,
-      images: [ogImage],
-    },
-  };
+  return buildPageMetadata({
+    locale,
+    path: "/ruang-informasi/berita",
+    title: "Berita Perusahaan",
+    description:
+      "Seputar informasi berita terkini di Sinergi Mandiri Perkasa.",
+    image: newsData[0]?.image,
+  });
 }
 
 export default async function BeritaPage() {

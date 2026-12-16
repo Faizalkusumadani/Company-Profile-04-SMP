@@ -2,29 +2,19 @@ import { getTranslations, getLocale } from "next-intl/server";
 import Image from "next/image";
 import PageBreadcrumb from "@/components/Breadcrumb";
 import type { Metadata } from "next";
-
-const siteUrl = "https://sinergimandiriperkasa.co.id/";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  return {
+
+  return buildPageMetadata({
+    locale,
+    path: "/tentang-kami/profil-perusahaan",
     title: "Profil Perusahaan",
     description:
       "PT Sinergi Mandiri Perkasa adalah perusahaan trading dan distribusi strategis yang berfokus pada pasokan bahan bangunan (building material) serta produk FMCG berkualitas tinggi.",
-    openGraph: {
-      title: "Sinergi Mandiri Perkasa | Profil Perusahaan",
-      description:
-        "PT Sinergi Mandiri Perkasa adalah perusahaan trading dan distribusi strategis pasokan bahan bangunan dan Produk FMCG berkualitas.",
-      url: `${siteUrl}/${locale}/tentang-kami/profil-perusahaan`,
-    },
-    alternates: {
-      canonical: `${siteUrl}/${locale}/tentang-kami/profil-perusahaan`,
-      languages: {
-        "id-ID": `${siteUrl}/id/tentang-kami/profil-perusahaan`,
-        "en-US": `${siteUrl}/en/tentang-kami/profil-perusahaan`,
-      },
-    },
-  };
+    image: "/images/ruang/Receptionist_SMP.png",
+  });
 }
 
 const officeImages = [

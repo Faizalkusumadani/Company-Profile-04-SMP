@@ -1,6 +1,20 @@
 import type { ReactNode } from "react";
 import Breadcrumbs from "@/components/Breadcrumb";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+
+  return buildPageMetadata({
+    locale,
+    path: "/kebijakan",
+    title: "Kebijakan Privasi",
+    description:
+      "Kebijakan privasi situs Sinergi Mandiri Perkasa: data yang dikumpulkan, tujuan penggunaan, cookie, dan hak Anda atas data pribadi.",
+  });
+}
 
 // ─── Small building blocks ──────────────────────────────────────────────────
 function Section({

@@ -6,9 +6,7 @@ import TabsCustom from "@/components/Tab";
 import produkDetailList from "@/data/data-produk";
 import PageBreadcrumb from "@/components/Breadcrumb";
 import type { Metadata } from "next";
-
-const siteUrl = "https://sinergimandiriperkasa.co.id";
-const siteName = "PT. Sinergi Mandiri Perkasa";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const locales = ["id", "en"];
@@ -29,39 +27,13 @@ export async function generateMetadata({
 
   const tProduct = await getTranslations({ locale, namespace: "product" });
 
-  const title = produk.namaBrand;
-  const description = tProduct(produk.descKey);
-  const url = `${siteUrl}/${locale}${produk.href}`;
-  const ogImage = `${siteUrl}${produk.gambarUtama}`;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: {
-        id: `${siteUrl}/id${produk.href}`,
-        en: `${siteUrl}/en${produk.href}`,
-      },
-    },
-    openGraph: {
-      title: `${siteName} | ${produk.namaBrand}`,
-      description,
-      url,
-      siteName,
-      type: "article",
-      locale: locale === "id" ? "id_ID" : "en_US",
-      images: [
-        { url: ogImage, width: 1200, height: 630, alt: produk.namaBrand },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${siteName} | ${produk.namaBrand}`,
-      description,
-      images: [ogImage],
-    },
-  };
+  return buildPageMetadata({
+    locale,
+    path: produk.href,
+    title: produk.namaBrand,
+    description: tProduct(produk.descKey),
+    image: produk.gambarUtama,
+  });
 }
 
 // Komponen utama — tambahkan await params

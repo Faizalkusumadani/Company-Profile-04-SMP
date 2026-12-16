@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Pageloader from "@/components/Pageloader";
 import CookieConsent from "@/components/Cookie";
+import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
 
 const poppins = Poppins({
@@ -18,7 +19,7 @@ const poppins = Poppins({
 
 // ─── Site Config ──────────────────────────────────────────────────────────────
 const siteConfig = {
-  url: "https://sinergimandiriperkasa.co.id",
+  url: SITE_URL,
   name: "Sinergi Mandiri Perkasa",
   shortName: "Sinergi Mandiri Perkasa",
   description:
@@ -163,7 +164,7 @@ export default async function LocaleLayout({
     description: siteConfig.description,
     name: siteConfig.name,
     alternateName: siteConfig.shortName,
-    url: `${siteConfig.url}/${locale}`,
+    url: siteConfig.url,
     logo: `${siteConfig.url}/logo/logo-smp.png`,
     image: `${siteConfig.url}${siteConfig.ogImage}`,
     telephone: "+62-21-550-3019",
@@ -199,6 +200,16 @@ export default async function LocaleLayout({
     ],
   };
 
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    url: siteConfig.url,
+    name: siteConfig.name,
+    inLanguage: locale === "id" ? "id-ID" : "en-US",
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+  };
+
   const messages = await getMessages();
 
   return (
@@ -207,6 +218,10 @@ export default async function LocaleLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body>

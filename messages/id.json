@@ -1,4 +1,58 @@
 {
+  "metadata": {
+    "home": {
+      "title": "Sinergi Mandiri Perkasa | Distributor Bahan Bangunan untuk Kebutuhan Proyek di Jabodetabek",
+      "description": "Sinergi Mandiri Perkasa hadir sebagai distributor bahan bangunan terpercaya yang berfokus pada penyediaan produk-produk berkualitas tinggi untuk kebutuhan proyek di wilayah Jabodetabek."
+    },
+    "profile": {
+      "title": "Profil Perusahaan",
+      "description": "PT Sinergi Mandiri Perkasa adalah perusahaan trading dan distribusi strategis yang berfokus pada pasokan bahan bangunan (building material) serta produk FMCG berkualitas tinggi."
+    },
+    "visiMisi": {
+      "title": "Visi & Misi Perusahaan",
+      "description": "Visi dan misi Sinergi Mandiri Perkasa sebagai fondasi utama dalam melayani kebutuhan proyek Anda."
+    },
+    "values": {
+      "title": "Nilai-Nilai Perusahaan",
+      "description": "Nilai-nilai utama yang kami junjung tinggi sebagai fondasi dalam bekerja."
+    },
+    "achievements": {
+      "title": "Pencapaian Perusahaan",
+      "description": "Sertifikasi dan penghargaan yang diraih Sinergi Mandiri Perkasa atas komitmen terhadap kualitas dan layanan."
+    },
+    "logistics": {
+      "title": "Logistik & Fasilitas Distribusi",
+      "description": "Sinergi Mandiri Perkasa didukung sistem logistik terintegrasi, gudang modern, dan armada distribusi profesional untuk memastikan pengiriman produk yang cepat, aman, dan tepat waktu."
+    },
+    "management": {
+      "title": "Manajemen Perusahaan",
+      "description": "Informasi seputar manajemen dan jajaran direksi (BOD) Sinergi Mandiri Perkasa."
+    },
+    "products": {
+      "title": "Produk Perusahaan",
+      "description": "Temukan pasokan bahan bangunan berkualitas unggulan dari PT Sinergi Mandiri Perkasa untuk kebutuhan proyek dan distribusi Anda."
+    },
+    "news": {
+      "title": "Berita Perusahaan",
+      "description": "Seputar informasi berita terkini di Sinergi Mandiri Perkasa."
+    },
+    "activities": {
+      "title": "Kegiatan Perusahaan",
+      "description": "Informasi seputar kegiatan dan dokumentasi Sinergi Mandiri Perkasa."
+    },
+    "career": {
+      "title": "Karir Perusahaan",
+      "description": "Informasi lowongan kerja dan proses rekrutmen di Sinergi Mandiri Perkasa."
+    },
+    "contact": {
+      "title": "Kontak Perusahaan",
+      "description": "Hubungi Sinergi Mandiri Perkasa, kami siap melayani kebutuhan proyek Anda."
+    },
+    "privacy": {
+      "title": "Kebijakan Privasi",
+      "description": "Kebijakan privasi situs Sinergi Mandiri Perkasa: data yang dikumpulkan, tujuan penggunaan, cookie, dan hak Anda atas data pribadi."
+    }
+  },
   "nav": {
     "home": "Beranda",
     "about": "Tentang Kami",

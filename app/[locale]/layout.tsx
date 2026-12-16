@@ -2,11 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import { routing, type Locale } from "@/i18n/routing";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages } from "next-intl/server";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import Pageloader from "@/components/Pageloader";
-import CookieConsent from "@/components/Cookie";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
 
@@ -45,16 +41,17 @@ export function generateViewport(): Viewport {
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 export async function generateMetadata(): Promise<Metadata> {
   const locale = (await getLocale()) as Locale;
+  const t = await getTranslations({ locale, namespace: "metadata.home" });
 
   return {
     metadataBase: new URL(siteConfig.url),
 
     title: {
-      default: `${siteConfig.name} | Distributor Bahan Bangunan untuk kebutuhan proyek di wilayah Jabodetabek`,
+      default: t("title"),
       template: `${siteConfig.name} | %s`,
     },
 
-    description: siteConfig.description,
+    description: t("description"),
 
     keywords: [
       "Sinergi Mandiri Perkasa",
@@ -100,8 +97,8 @@ export async function generateMetadata(): Promise<Metadata> {
       alternateLocale: locale === "id" ? ["en_US"] : ["id_ID"],
       url: `${siteConfig.url}/${locale}`,
       siteName: siteConfig.name,
-      title: `${siteConfig.name} | Distributor Bahan Bangunan untuk kebutuhan proyek di wilayah Jabodetabek`,
-      description: siteConfig.description,
+      title: t("title"),
+      description: t("description"),
       images: [
         {
           url: siteConfig.ogImage,
@@ -115,8 +112,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
     twitter: {
       card: "summary_large_image",
-      title: `${siteConfig.name} | Distributor Bahan Bangunan untuk kebutuhan proyek di wilayah Jabodetabek`,
-      description: siteConfig.description,
+      title: t("title"),
+      description: t("description"),
       images: [siteConfig.ogImage],
     },
 
@@ -226,11 +223,7 @@ export default async function LocaleLayout({
       </head>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Pageloader />
-          <Navbar locale={locale} />
-          <main className="bg-background scroll-smooth">{children}</main>
-          <Footer />
-          <CookieConsent gaId={process.env.NEXT_PUBLIC_GA_ID} />
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>

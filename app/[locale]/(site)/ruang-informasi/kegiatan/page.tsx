@@ -11,12 +11,13 @@ import { IoCalendarOutline } from "react-icons/io5";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "metadata.activities" });
 
   return buildPageMetadata({
     locale,
     path: "/ruang-informasi/kegiatan",
-    title: "Kegiatan Perusahaan",
-    description: "Informasi seputar kegiatan dan dokumentasi Sinergi Mandiri Perkasa.",
+    title: t("title"),
+    description: t("description"),
     image: activitiesData[0]?.image,
   });
 }

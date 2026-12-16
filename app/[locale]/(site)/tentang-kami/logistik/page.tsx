@@ -6,13 +6,13 @@ import { getTranslations, getLocale } from "next-intl/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "metadata.logistics" });
 
   return buildPageMetadata({
     locale,
     path: "/tentang-kami/logistik",
-    title: "Logistik & Fasilitas Distribusi",
-    description:
-      "Sinergi Mandiri Perkasa didukung sistem logistik terintegrasi, gudang modern, dan armada distribusi profesional untuk memastikan pengiriman produk yang cepat, aman, dan tepat waktu.",
+    title: t("title"),
+    description: t("description"),
     image: "/images/gudang/image-01.png",
   });
 }

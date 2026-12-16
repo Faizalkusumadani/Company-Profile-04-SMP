@@ -8,13 +8,16 @@ import { getTranslations, getLocale } from "next-intl/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getTranslations({
+    locale,
+    namespace: "metadata.achievements",
+  });
 
   return buildPageMetadata({
     locale,
     path: "/tentang-kami/pencapaian",
-    title: "Pencapaian Perusahaan",
-    description:
-      "Sertifikasi dan penghargaan yang diraih Sinergi Mandiri Perkasa atas komitmen terhadap kualitas dan layanan.",
+    title: t("title"),
+    description: t("description"),
     image: "/images/piagam/image-utama.png",
   });
 }

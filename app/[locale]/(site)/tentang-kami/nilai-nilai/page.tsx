@@ -8,13 +8,13 @@ import CoreValuesList from "@/components/Corelist";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "metadata.values" });
 
   return buildPageMetadata({
     locale,
     path: "/tentang-kami/nilai-nilai",
-    title: "Nilai-Nilai Perusahaan",
-    description:
-      "Nilai-nilai utama yang kami junjung tinggi sebagai fondasi dalam bekerja.",
+    title: t("title"),
+    description: t("description"),
   });
 }
 

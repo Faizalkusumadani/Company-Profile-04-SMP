@@ -6,13 +6,13 @@ import ProductCatalog from "@/components/Menutabs";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "metadata.products" });
 
   return buildPageMetadata({
     locale,
     path: "/produk",
-    title: "Produk Perusahaan",
-    description:
-      "Temukan pasokan bahan bangunan berkualitas unggulan dari PT Sinergi Mandiri Perkasa untuk kebutuhan proyek dan distribusi Anda.",
+    title: t("title"),
+    description: t("description"),
   });
 }
 

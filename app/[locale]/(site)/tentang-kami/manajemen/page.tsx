@@ -9,13 +9,13 @@ import { modalData } from "@/data/data-BOD";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "metadata.management" });
 
   return buildPageMetadata({
     locale,
     path: "/tentang-kami/manajemen",
-    title: "Manajemen Perusahaan",
-    description:
-      "Informasi seputar manajemen dan jajaran direksi (BOD) Sinergi Mandiri Perkasa.",
+    title: t("title"),
+    description: t("description"),
   });
 }
 

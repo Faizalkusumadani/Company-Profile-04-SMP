@@ -6,13 +6,13 @@ import { visiMisiData } from "@/data/data-visimisi";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "metadata.visiMisi" });
 
   return buildPageMetadata({
     locale,
     path: "/tentang-kami/visi-misi",
-    title: "Visi & Misi Perusahaan",
-    description:
-      "Visi dan misi Sinergi Mandiri Perkasa sebagai fondasi utama dalam melayani kebutuhan proyek Anda.",
+    title: t("title"),
+    description: t("description"),
   });
 }
 

@@ -6,13 +6,13 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "metadata.privacy" });
 
   return buildPageMetadata({
     locale,
     path: "/kebijakan",
-    title: "Kebijakan Privasi",
-    description:
-      "Kebijakan privasi situs Sinergi Mandiri Perkasa: data yang dikumpulkan, tujuan penggunaan, cookie, dan hak Anda atas data pribadi.",
+    title: t("title"),
+    description: t("description"),
   });
 }
 
@@ -125,15 +125,15 @@ export default async function PrivacyPolicy() {
         </h1>
         <p className="mt-2 text-sm text-neutral-500">
           <strong className="font-medium text-neutral-600">
-            PT. Reddmas Group
+            PT. Sinergi Mandiri Perkasa
           </strong>{" "}
           · Berlaku sejak: 21 Agustus 2026 · Versi: 1.0
         </p>
 
         <Section number={1} title="Pendahuluan">
           <p>
-            PT. Reddmas Group (&quot;kami&quot;) mengelola situs
-            reddmasgroup.com dan berkomitmen melindungi privasi setiap
+            PT. Sinergi Mandiri Perkasa (&quot;kami&quot;) mengelola situs
+            sinergimandiriperkasa.co.id dan berkomitmen melindungi privasi setiap
             pengunjung dan pelanggan yang mengakses situs ini. Kebijakan ini
             menjelaskan data apa yang kami kumpulkan saat Anda mengunjungi
             situs, untuk apa data itu digunakan — termasuk untuk keperluan
@@ -151,13 +151,13 @@ export default async function PrivacyPolicy() {
         <Section number={2} title="Identitas Pengendali Data">
           <InfoTable
             rows={[
-              ["Nama badan hukum", "PT. Reddmas Group"],
+              ["Nama badan hukum", "PT. Sinergi Mandiri Perkasa"],
               [
                 "Alamat",
-                "Ciputra International Tokopedia Care Tower, Lt. 20, Unit 20.01, Jl. Lingkar Luar Barat No. 101, Jakarta 11740, Indonesia",
+                "Rukan CBD Blok M No.51 Green Lake City, Tangerang, Banten 15147, Indonesia",
               ],
-              ["Email", "customersupport@reddmasgroup.com"],
-              ["Telepon", "+62 21 5835 1648"],
+              ["Email", "sales@smp-merahputih.com"],
+              ["Telepon", "+62 21 550 3019"],
             ]}
           />
         </Section>
@@ -331,7 +331,7 @@ export default async function PrivacyPolicy() {
           />
           <p>
             Untuk menggunakan hak-hak ini, hubungi kami melalui
-            customersupport@reddmasgroup.com.
+            sales@smp-merahputih.com.
           </p>
         </Section>
 
@@ -359,16 +359,16 @@ export default async function PrivacyPolicy() {
           </p>
           <p className="mt-2 text-[15px] leading-relaxed text-neutral-700">
             <strong className="font-medium text-neutral-800">
-              PT. Reddmas Group
+              PT. Sinergi Mandiri Perkasa
             </strong>
             <br />
-            Ciputra International Tokopedia Care Tower, Lt. 20, Unit 20.01
+            Rukan CBD Blok M No.51 Green Lake City
             <br />
-            Jl. Lingkar Luar Barat No. 101, Jakarta 11740, Indonesia
+            Tangerang, Banten 15147, Indonesia
             <br />
-            Email: customersupport@reddmasgroup.com
+            Email: sales@smp-merahputih.com
             <br />
-            Telepon: +62 21 5835 1648
+            Telepon: +62 21 550 3019
           </p>
         </section>
       </div>

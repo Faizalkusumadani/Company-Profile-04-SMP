@@ -6,13 +6,13 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "metadata.profile" });
 
   return buildPageMetadata({
     locale,
     path: "/tentang-kami/profil-perusahaan",
-    title: "Profil Perusahaan",
-    description:
-      "PT Sinergi Mandiri Perkasa adalah perusahaan trading dan distribusi strategis yang berfokus pada pasokan bahan bangunan (building material) serta produk FMCG berkualitas tinggi.",
+    title: t("title"),
+    description: t("description"),
     image: "/images/ruang/Receptionist_SMP.png",
   });
 }

@@ -1,4 +1,58 @@
 {
+  "metadata": {
+    "home": {
+      "title": "Sinergi Mandiri Perkasa | Building Material Distributor for Projects in Greater Jakarta",
+      "description": "Sinergi Mandiri Perkasa is a trusted building material distributor focused on supplying high-quality products for project needs across Greater Jakarta."
+    },
+    "profile": {
+      "title": "Company Profile",
+      "description": "PT Sinergi Mandiri Perkasa is a strategic trading and distribution company focused on supplying high-quality building materials and FMCG products."
+    },
+    "visiMisi": {
+      "title": "Vision & Mission",
+      "description": "The vision and mission of Sinergi Mandiri Perkasa, the foundation of how we serve your project needs."
+    },
+    "values": {
+      "title": "Company Values",
+      "description": "The core values we uphold as the foundation of our work."
+    },
+    "achievements": {
+      "title": "Company Achievements",
+      "description": "Certifications and awards earned by Sinergi Mandiri Perkasa in recognition of our commitment to quality and service."
+    },
+    "logistics": {
+      "title": "Logistics & Distribution Facilities",
+      "description": "Sinergi Mandiri Perkasa is backed by an integrated logistics system, modern warehouses, and a professional distribution fleet to ensure fast, safe, and on-time delivery."
+    },
+    "management": {
+      "title": "Company Management",
+      "description": "Information about the management and Board of Directors (BOD) of Sinergi Mandiri Perkasa."
+    },
+    "products": {
+      "title": "Company Products",
+      "description": "Discover premium building material supplies from PT Sinergi Mandiri Perkasa for your project and distribution needs."
+    },
+    "news": {
+      "title": "Company News",
+      "description": "The latest news and updates from Sinergi Mandiri Perkasa."
+    },
+    "activities": {
+      "title": "Company Activities",
+      "description": "Information and documentation about the activities of Sinergi Mandiri Perkasa."
+    },
+    "career": {
+      "title": "Careers",
+      "description": "Job openings and recruitment information at Sinergi Mandiri Perkasa."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "Get in touch with Sinergi Mandiri Perkasa. We are ready to serve your project needs."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "Privacy policy of the Sinergi Mandiri Perkasa website: data collected, purposes of use, cookies, and your rights over personal data."
+    }
+  },
   "nav": {
     "home": "Home",
     "about": "About Us",

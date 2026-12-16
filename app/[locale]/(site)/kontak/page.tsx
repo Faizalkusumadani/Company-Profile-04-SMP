@@ -15,13 +15,13 @@ import {
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "metadata.contact" });
 
   return buildPageMetadata({
     locale,
     path: "/kontak",
-    title: "Kontak Perusahaan",
-    description:
-      "Hubungi Sinergi Mandiri Perkasa, kami siap melayani kebutuhan proyek Anda.",
+    title: t("title"),
+    description: t("description"),
   });
 }
 

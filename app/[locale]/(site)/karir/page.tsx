@@ -9,13 +9,13 @@ const CAREER_PORTAL_URL = "https://www.reddmasgroup.com/id/karir";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: "metadata.career" });
 
   return buildPageMetadata({
     locale,
     path: "/karir",
-    title: "Karir Perusahaan",
-    description:
-      "Informasi lowongan kerja dan proses rekrutmen di Sinergi Mandiri Perkasa.",
+    title: t("title"),
+    description: t("description"),
   });
 }
 

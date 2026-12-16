@@ -155,7 +155,7 @@ function NavLogo({
       <Image
         src="/logo/logo-smp.png"
         alt=""
-        width={120}
+        width={80}
         height={80}
         className={`shrink-0 object-contain ${
           compact ? "h-14 w-14" : "h-20 w-20"

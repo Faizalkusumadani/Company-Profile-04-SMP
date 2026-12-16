@@ -144,11 +144,11 @@ export default async function Footer() {
             <Image
               src="/logo/logoreddmas.png"
               width={80}
-              height={24}
+              height={19}
               alt="Reddmas Group"
               className="object-contain inline-block align-middle"
               loading="eager"
-              style={{ width: "80px", height: "30px" }}
+              style={{ width: "80px", height: "auto" }}
             />
           </a>
         </span>
